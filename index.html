@@ -46,6 +46,11 @@ input[type="text"] {
     outline: none;
 }
 
+input[type="text"]:focus {
+    border-color: #4285F4;
+    box-shadow: 0 0 5px rgba(66, 133, 244, 0.5);
+}
+
 button, input[type="submit"] {
     padding: 10px 20px;
     font-size: 16px;
@@ -65,16 +70,24 @@ input[type="submit"]:hover {
     background-color: #f1f1f1;
 }
 
-.mit-button {
+.custom-button {
     display: inline-block;
     margin-left: 10px;
-    background-color: #FF6F00; /* MIT orange */
     color: white;
 }
 
-.mit-button:hover {
-    background-color: #e65c00;
-}
+/* Custom colors for different services */
+.mit-button { background-color: #FF6F00; } /* MIT orange */
+.mit-button:hover { background-color: #e65c00; }
+
+.classroom-button { background-color: #1A73E8; } /* Google Classroom blue */
+.classroom-button:hover { background-color: #155ab6; }
+
+.translate-button { background-color: #34A853; } /* Google Translate green */
+.translate-button:hover { background-color: #2c8c43; }
+
+.chumbaka-button { background-color: #9C27B0; } /* Purple for Chumbaka */
+.chumbaka-button:hover { background-color: #7B1FA2; }
 
 @media screen and (max-width: 600px) {
     input[type="text"] {
@@ -105,9 +118,20 @@ input[type="submit"]:hover {
         <input type="submit" value="Google Search">
     </form>
 
-    <button class="mit-button" onclick="window.open('https://appinventor.mit.edu/', '_blank')">
-        Go to MIT App Inventor
-    </button>
+    <div style="margin-top: 15px;">
+        <button class="custom-button mit-button" onclick="window.open('https://appinventor.mit.edu/', '_blank')" aria-label="Go to MIT App Inventor">
+            MIT App Inventor
+        </button>
+        <button class="custom-button classroom-button" onclick="window.open('https://classroom.google.com/', '_blank')" aria-label="Go to Google Classroom">
+            Google Classroom
+        </button>
+        <button class="custom-button translate-button" onclick="window.open('https://translate.google.com/', '_blank')" aria-label="Go to Google Translate">
+            Google Translate
+        </button>
+        <button class="custom-button chumbaka-button" onclick="window.open('https://chumbaka.com/', '_blank')" aria-label="Go to Chumbaka">
+            Chumbaka
+        </button>
+    </div>
 </div>
 
 </body>
